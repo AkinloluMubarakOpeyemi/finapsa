@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Loader: React.FC = () => (
-  <div className="loader">Loading...</div>
+  <div className="loader" role="status" aria-live="polite">Loading...</div>
 );
 
 export default Loader;

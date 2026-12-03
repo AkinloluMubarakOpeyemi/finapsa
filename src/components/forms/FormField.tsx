@@ -1,16 +1,18 @@
 import React from 'react';
+import FormError from './FormError';
 
 interface FormFieldProps {
   label: string;
   children: React.ReactNode;
+  htmlFor: string;
   error?: string;
 }
 
-const FormField: React.FC<FormFieldProps> = ({ label, children, error }) => (
+const FormField: React.FC<FormFieldProps> = ({ label, children, htmlFor, error }) => (
   <div className="form-field">
-    <label>{label}</label>
+    <label htmlFor={htmlFor}>{label}</label>
     {children}
-    {error && <span className="form-error">{error}</span>}
+    {error && <FormError message={error} />}
   </div>
 );
 

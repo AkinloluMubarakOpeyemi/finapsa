@@ -1,11 +1,11 @@
 import React from 'react';
 
-interface TableProps {
-  columns: string[];
-  data: any[];
+interface TableProps<Row extends Record<string, React.ReactNode>> {
+  columns: Array<keyof Row & string>;
+  data: Row[];
 }
 
-const Table: React.FC<TableProps> = ({ columns, data }) => (
+const Table = <Row extends Record<string, React.ReactNode>>({ columns, data }: TableProps<Row>) => (
   <table className="table">
     <thead>
       <tr>
@@ -13,9 +13,9 @@ const Table: React.FC<TableProps> = ({ columns, data }) => (
       </tr>
     </thead>
     <tbody>
-      {data.map((row, idx) => (
-        <tr key={idx}>
-          {columns.map(col => <td key={col}>{row[col]}</td>)}
+      {data.map((row, index) => (
+        <tr key={index}>
+          {columns.map(column => <td key={column}>{row[column]}</td>)}
         </tr>
       ))}
     </tbody>
